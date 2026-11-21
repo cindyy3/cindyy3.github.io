@@ -30,7 +30,6 @@ export const handwriting = {
   nudge: '', // "see my stuff down here" next to the arrow
   experience: '', // section titles
   projects: '',
-  awards: '',
   skills: '',
   contact: '', // "thanks for stopping by! keep in touch"
 };
@@ -169,14 +168,27 @@ export const projects: Project[] = [
   },
 ];
 
-export const awards = [
-  { name: 'NCWIT Aspirations in Computing', detail: 'National Honorable Mention, WA State Affiliate Winner (3x)' },
-  { name: 'ACSL', detail: 'National Finalist (3x)' },
-  { name: 'SWENext', detail: 'STEM in Action Award' },
-  { name: 'National History Day', detail: 'Top 2 at Nationals' },
-];
+export type Skill = {
+  name: string;
+  icons: string[]; // logo files in /public/skills/
+};
 
-export const skills = {
-  languages: ['Python', 'Java', 'HTML/CSS', 'JavaScript', 'SQL'],
-  tools: ['React', 'Firebase/Firestore', 'Fusion 360', 'Git', 'Groq/LLM APIs', 'Flask', 'Postman', 'Docker'],
+export const skills: { languages: Skill[]; tools: Skill[] } = {
+  languages: [
+    { name: 'Python', icons: ['/skills/python.svg'] },
+    { name: 'Java', icons: ['/skills/java.svg'] },
+    { name: 'HTML/CSS', icons: ['/skills/html5.svg', '/skills/css3.svg'] },
+    { name: 'JavaScript', icons: ['/skills/javascript.svg'] },
+    { name: 'SQL', icons: ['/skills/sql.svg'] },
+  ],
+  tools: [
+    { name: 'React', icons: ['/skills/react.svg'] },
+    { name: 'Firebase/Firestore', icons: ['/skills/firebase.svg'] },
+    { name: 'Fusion 360', icons: ['/skills/fusion.svg'] },
+    { name: 'Git', icons: ['/skills/git.svg'] },
+    { name: 'Groq/LLM APIs', icons: ['/skills/llm.svg'] },
+    { name: 'Flask', icons: ['/skills/flask.svg'] },
+    { name: 'Postman', icons: ['/skills/postman.svg'] },
+    { name: 'Docker', icons: ['/skills/docker.svg'] },
+  ],
 };

@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Cindy Yang',
-  description: 'Cindy Yang, CS at Cornell. Experience, projects, awards and skills.',
+  description: 'Cindy Yang, CS at Cornell. Experience, projects and skills.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

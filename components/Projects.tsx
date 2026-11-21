@@ -20,6 +20,41 @@ export default function Projects() {
   const [openId, setOpenId] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  const [range, setRange] = useState('');
+
+  // Track which cards are in view so the arrows and "1–3 of 7" stay right.
+  useEffect(() => {
+    const t = trackRef.current;
+    if (!t) return;
+    const update = () => {
+      const cards = Array.from(t.children) as HTMLElement[];
+      const left = t.scrollLeft, right = left + t.clientWidth;
+      const shown = cards.map((c, k) => [c, k] as const).filter(([c]) => c.offsetLeft - t.offsetLeft + c.offsetWidth / 2 >= left && c.offsetLeft - t.offsetLeft + c.offsetWidth / 2 <= right);
+      if (shown.length) {
+        const a = shown[0][1] + 1, b = shown[shown.length - 1][1] + 1;
+        setRange(`${a === b ? a : `${a}–${b}`} of ${cards.length}`);
+      }
+      setAtStart(left <= 4);
+      setAtEnd(right >= t.scrollWidth - 4);
+    };
+    update();
+    t.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      t.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [openId]);
+
+  const page = (dir: number) => {
+    const t = trackRef.current;
+    if (!t) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollBy({ left: dir * t.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  };
 
   const scrollToTop = () => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,10 +111,23 @@ export default function Projects() {
           <Handwritten src={handwriting.projects} text="projects" />
         </h2>
         <p>Click a card to open it here</p>
+        {!p && (
+          <div className="parrows">
+            <span className="pcount" aria-live="polite">
+              {range}
+            </span>
+            <button type="button" className={`parrow${atStart ? ' off' : ''}`} onClick={() => page(-1)} aria-label="Previous projects">
+              ←
+            </button>
+            <button type="button" className={`parrow${atEnd ? ' off' : ''}`} onClick={() => page(1)} aria-label="More projects">
+              →
+            </button>
+          </div>
+        )}
       </div>
 
       {!p && (
-        <div className="pgrid">
+        <div className="ptrack" ref={trackRef}>
           {projects.map((proj, k) => (
             <button
               key={proj.id}
