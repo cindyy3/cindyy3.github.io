@@ -1,11 +1,10 @@
-import { handwriting } from '@/data/content';
-import Handwritten from './Handwritten';
+import { Star } from './Doodles';
 
 export default function Header() {
   return (
     <header className="wrap top">
-      <a className="logo" href="#top">
-        <Handwritten src={handwriting.logo} text="cindy y." />
+      <a className="logo" href="#top" aria-label="Cindy Yang, back to top">
+        <Star />
       </a>
       <nav aria-label="Sections">
         <a href="#experience">experience</a>

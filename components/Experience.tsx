@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { experience, handwriting } from '@/data/content';
 import Handwritten from './Handwritten';
 
-const tilt = (i: number, s = 1) => [-1.5, 1.2, -0.8, 1, -1.2, 0.9, -0.6][i % 7] * s;
 const VISIBLE = 3; // how many cards show at once
 
 export default function Experience() {
@@ -70,10 +69,20 @@ export default function Experience() {
           {experience.map((x, i) => (
             <li key={x.org} className={`xp${i < filled ? ' on' : ''}`}>
               <span className="dot" aria-hidden="true" />
-              <div className="card hb" style={{ ['--r' as string]: `${tilt(i, 0.5)}deg` }}>
-                <span className="tape" style={{ left: 28, ['--tr' as string]: `${-tilt(i, 2)}deg` }} />
+              <div className="card">
                 <div className="xp-top">
-                  <h3>{x.org}</h3>
+                  <h3>
+                    {x.url ? (
+                      <a className="org-link" href={x.url} target="_blank" rel="noopener noreferrer">
+                        {x.org}
+                        <svg className="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M6 3h7v7M13 3L4 12" />
+                        </svg>
+                      </a>
+                    ) : (
+                      x.org
+                    )}
+                  </h3>
                   <span className="when">{x.dates}</span>
                 </div>
                 <p className="role">{x.role}</p>

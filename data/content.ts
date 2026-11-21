@@ -25,7 +25,6 @@ export const site: Site = {
 // in /public/handwriting/, then put its path here, e.g. hi: '/handwriting/hi.png'.
 // Leave a spot as '' to keep the handwriting font there.
 export const handwriting = {
-  logo: '', // "cindy y." in the top corner
   hi: '', // "what's up! i'm" above your name
   nudge: '', // "see my stuff down here" next to the arrow
   experience: '', // section titles
@@ -36,6 +35,7 @@ export const handwriting = {
 
 export type Experience = {
   org: string;
+  url?: string; // link on the org name
   role: string;
   dates: string;
   line: string;
@@ -44,36 +44,42 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     org: 'Idler (YC S25)',
+    url: 'https://idler.ai/',
     role: 'Problem Design Engineer',
     dates: '[dates]',
     line: '[One line on what you do there.]',
   },
   {
     org: 'Gekko Corporation',
+    url: 'https://www.gekkocorporation.com/',
     role: 'Software & AI Engineer Intern',
     dates: '[dates]',
     line: 'Sole developer of BeeAI, a RAG-based FAQ assistant that was pitched to IBM.',
   },
   {
     org: 'UW Ubiquitous Computing Lab',
+    url: 'https://ubicomplab.cs.washington.edu/',
     role: 'Research Intern',
     dates: '[dates]',
     line: 'Worked on body pose estimation using acoustic sensing. [Edit as needed.]',
   },
   {
     org: 'OpenLocus',
+    url: 'https://openlocus.ai/',
     role: 'Data Discovery Intern',
     dates: '[dates]',
     line: '[One line on what you did.]',
   },
   {
     org: 'AlGIRLithm',
+    url: 'https://algirlithm.org/',
     role: 'Programming Competition Organizer',
     dates: '[dates]',
     line: 'One of five organizers of a free programming contest for girls and nonbinary students. Wrote problems, ran the website and helped raise $12K+ for 300+ participants worldwide.',
   },
   {
     org: 'Mighty Coders',
+    url: 'https://www.linkedin.com/company/mightycoders-kids/home/',
     role: 'Afterschool Program Instructor',
     dates: '[dates]',
     line: '[One line on what you teach.]',
