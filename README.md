@@ -8,6 +8,13 @@ Almost everything you'll want to change is in **`data/content.ts`**: intro, link
 
 To add a project photo, put the image in `public/projects/` (for example `public/projects/huddle.png`) and add `image: '/projects/huddle.png'` to that project in `data/content.ts`.
 
+## Adding your handwriting
+
+1. Write each piece on plain white paper with a dark felt-tip pen (or on an iPad), a few times, and pick the best one.
+2. Turn it into an image with a transparent background, cropped tight. A background remover works, or export straight from your iPad app.
+3. Save it in `public/handwriting/` (for example `public/handwriting/hi.png`).
+4. In `data/content.ts`, set the matching spot in `handwriting`, for example `hi: '/handwriting/hi.png'`.
+
 ## Running it locally
 
 ```bash

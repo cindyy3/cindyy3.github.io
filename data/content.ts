@@ -14,6 +14,15 @@ export const site = {
   footer: '[a fun footer line]',
 };
 
+// Your own handwriting. Save each one as a PNG or SVG with a transparent background
+// in /public/handwriting/, then put its path here, e.g. hi: '/handwriting/hi.png'.
+// Leave a spot as '' to keep the handwriting font there.
+export const handwriting = {
+  logo: '', // "cindy y." in the top corner
+  hi: '', // "hi, i'm" above your name
+  sayHi: '', // "say hi!" at the bottom
+};
+
 export type Experience = {
   org: string;
   role: string;

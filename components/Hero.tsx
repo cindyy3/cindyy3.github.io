@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { site } from '@/data/content';
+import { handwriting, site } from '@/data/content';
+import Handwritten from './Handwritten';
 import { CurvyArrow, Squiggle, Star } from './Doodles';
 
 // Draws an SVG's paths in, like a pen, after a delay (in seconds).
@@ -33,7 +34,9 @@ export default function Hero() {
       <span ref={star2} className="star2">
         <Star />
       </span>
-      <p className="hi">hi, i&apos;m</p>
+      <p className="hi">
+        <Handwritten src={handwriting.hi} text="hi, i'm" />
+      </p>
       <h1>{site.name}</h1>
       <span ref={squig} className="squig">
         <Squiggle />

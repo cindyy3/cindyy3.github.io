@@ -1,8 +1,11 @@
+import { handwriting } from '@/data/content';
+import Handwritten from './Handwritten';
+
 export default function Header() {
   return (
     <header className="wrap top">
       <a className="logo" href="#top">
-        cindy y.
+        <Handwritten src={handwriting.logo} text="cindy y." />
       </a>
       <nav aria-label="Sections">
         <a href="#experience">experience</a>

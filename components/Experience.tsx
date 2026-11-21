@@ -4,30 +4,50 @@ import { useEffect, useRef, useState } from 'react';
 import { experience } from '@/data/content';
 
 const tilt = (i: number, s = 1) => [-1.5, 1.2, -0.8, 1, -1.2, 0.9, -0.6][i % 7] * s;
+const VISIBLE = 3; // how many cards show at once
 
 export default function Experience() {
+  const boxRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const [filled, setFilled] = useState(0);
+  const [height, setHeight] = useState<number | undefined>(undefined);
+  const [filled, setFilled] = useState(1);
+  const [atEnd, setAtEnd] = useState(false);
 
-  // Fill in each timeline dot once its card scrolls past the middle of the screen.
+  // Size the box to fit the first 3 cards.
   useEffect(() => {
-    const update = () => {
+    const measure = () => {
       const items = listRef.current?.children;
-      if (!items) return;
-      let n = 0;
-      for (const li of Array.from(items)) {
-        if (li.getBoundingClientRect().top + 40 < window.innerHeight * 0.6) n++;
-      }
-      setFilled(n);
+      if (!items || items.length <= VISIBLE) return setHeight(undefined);
+      const third = items[VISIBLE - 1] as HTMLElement;
+      setHeight(third.offsetTop + third.offsetHeight + 30);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  // Fill in each dot once its card has scrolled into the box.
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const update = () => {
+      const items = Array.from(listRef.current?.children ?? []) as HTMLElement[];
+      const line = box.scrollTop + box.clientHeight * 0.55;
+      const end = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+      setFilled(end ? items.length : items.filter((li) => li.offsetTop + 30 <= line).length);
+      setAtEnd(end);
     };
     update();
-    window.addEventListener('scroll', update, { passive: true });
+    box.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
-      window.removeEventListener('scroll', update);
+      box.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, []);
+  }, [height]);
+
+  const scrolls = height !== undefined;
 
   return (
     <section className="wrap block" id="experience">
@@ -35,22 +55,36 @@ export default function Experience() {
         <h2>where i&apos;ve been</h2>
         <p>Internships and extracurriculars</p>
       </div>
-      <ol className="xps" ref={listRef}>
-        {experience.map((x, i) => (
-          <li key={x.org} className={`xp${i < filled ? ' on' : ''}`}>
-            <span className="dot" aria-hidden="true" />
-            <div className="card hb" style={{ ['--r' as string]: `${tilt(i, 0.5)}deg` }}>
-              <span className="tape" style={{ left: 28, ['--tr' as string]: `${-tilt(i, 2)}deg` }} />
-              <div className="xp-top">
-                <h3>{x.org}</h3>
-                <span className="when">{x.dates}</span>
+      <div
+        ref={boxRef}
+        className={`xp-box${scrolls ? ' scrolls' : ''}${atEnd ? ' at-end' : ''}`}
+        style={{ maxHeight: height }}
+        tabIndex={scrolls ? 0 : undefined}
+        role={scrolls ? 'region' : undefined}
+        aria-label={scrolls ? 'Experience, scrollable' : undefined}
+      >
+        <ol className="xps" ref={listRef}>
+          {experience.map((x, i) => (
+            <li key={x.org} className={`xp${i < filled ? ' on' : ''}`}>
+              <span className="dot" aria-hidden="true" />
+              <div className="card hb" style={{ ['--r' as string]: `${tilt(i, 0.5)}deg` }}>
+                <span className="tape" style={{ left: 28, ['--tr' as string]: `${-tilt(i, 2)}deg` }} />
+                <div className="xp-top">
+                  <h3>{x.org}</h3>
+                  <span className="when">{x.dates}</span>
+                </div>
+                <p className="role">{x.role}</p>
+                <p className="line">{x.line}</p>
               </div>
-              <p className="role">{x.role}</p>
-              <p className="line">{x.line}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {scrolls && (
+        <p className={`more${atEnd ? ' gone' : ''}`} aria-hidden="true">
+          scroll for more ↓
+        </p>
+      )}
     </section>
   );
 }

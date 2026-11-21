@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { site } from '@/data/content';
+import { handwriting, site } from '@/data/content';
+import Handwritten from './Handwritten';
 import { PaperPlane } from './Doodles';
 
 export default function Contact() {
@@ -22,7 +23,9 @@ export default function Contact() {
   return (
     <section className="wrap contact" id="hi">
       <div className="row">
-        <h2>say hi!</h2>
+        <h2>
+          <Handwritten src={handwriting.sayHi} text="say hi!" />
+        </h2>
         <PaperPlane className="plane" />
       </div>
       <div className="actions">
