@@ -44,7 +44,7 @@ export default function Hero() {
       <p className="cs">
         <span>{site.school}</span>
       </p>
-      <p className="intro">{site.intro}</p>
+      {site.intro && <p className="intro">{site.intro}</p>}
       <div className="nudge" aria-hidden="true">
         <span>
           <Handwritten src={handwriting.nudge} text="see my stuff down here" />

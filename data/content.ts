@@ -1,17 +1,24 @@
 // All the words on the site live here. Edit this file to update the site.
 // Anything in [brackets] is a placeholder for you to fill in.
 
-export const site = {
+type Site = {
+  name: string;
+  school: string;
+  intro?: string; // optional line under "CS @ Cornell"; leave it out to hide it
+  email: string;
+  links: { label: string; href: string }[];
+  footer: string;
+};
+
+export const site: Site = {
   name: 'Cindy Yang',
   school: 'CS @ Cornell',
-  intro: 'I build software people use. [YOUR ONE-LINE INTRO]',
   email: 'cindy.yang310@gmail.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/cindyy3' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/cindy-yang-4b2b43247/' },
-    { label: 'Resume', href: '#' }, // put resume.pdf in /public and change this to '/resume.pdf'
   ],
-  footer: '[a fun footer line]',
+  footer: 'Cindy Yang',
 };
 
 // Your own handwriting. Save each one as a PNG or SVG with a transparent background
@@ -19,13 +26,13 @@ export const site = {
 // Leave a spot as '' to keep the handwriting font there.
 export const handwriting = {
   logo: '', // "cindy y." in the top corner
-  hi: '/handwriting/hi.png', // "what's up! i'm" above your name
-  nudge: '/handwriting/nudge.png', // "see my stuff down here" next to the arrow
-  experience: '/handwriting/experience.png', // section titles
-  projects: '/handwriting/projects.png',
-  awards: '/handwriting/awards.png',
-  skills: '/handwriting/skills.png',
-  contact: '/handwriting/contact.png', // "thanks for stopping by! keep in touch"
+  hi: '', // "what's up! i'm" above your name
+  nudge: '', // "see my stuff down here" next to the arrow
+  experience: '', // section titles
+  projects: '',
+  awards: '',
+  skills: '',
+  contact: '', // "thanks for stopping by! keep in touch"
 };
 
 export type Experience = {
@@ -37,7 +44,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    org: 'Widget Factory',
+    org: 'Idler (YC S25)',
     role: 'Problem Design Engineer',
     dates: '[dates]',
     line: '[One line on what you do there.]',
