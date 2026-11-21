@@ -7,16 +7,11 @@ function Group({ title, items }: { title: string; items: Skill[] }) {
       <h3>{title}</h3>
       <ul className="skill-list">
         {items.map((s) => (
-          <li key={s.name} className="skill" tabIndex={0} aria-label={s.name}>
-            <span className="skill-icons" aria-hidden="true">
-              {s.icons.map((src) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" width={40} height={40} />
-              ))}
-            </span>
-            <span className="skill-name" aria-hidden="true">
-              {s.name}
-            </span>
+          <li key={s.name} className="skill">
+            {s.icons.map((src, k) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt={k === 0 ? s.name : ''} title={s.name} width={60} height={60} />
+            ))}
           </li>
         ))}
       </ul>

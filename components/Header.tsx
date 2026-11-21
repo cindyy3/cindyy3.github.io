@@ -11,7 +11,7 @@ export default function Header() {
         <a href="#experience">experience</a>
         <a href="#projects">projects</a>
         <a href="#skills">skills</a>
-        <a href="#hi">say hi</a>
+        <a href="#hi">contact</a>
       </nav>
     </header>
   );
