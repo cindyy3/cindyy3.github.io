@@ -101,8 +101,6 @@ export default function Projects() {
 
   const i = openId ? ids.indexOf(openId) : -1;
   const p: Project | null = i >= 0 ? projects[i] : null;
-  const prev = p ? projects[(i + projects.length - 1) % projects.length] : null;
-  const next = p ? projects[(i + 1) % projects.length] : null;
 
   return (
     <section className="wrap block" id="projects" ref={sectionRef}>
@@ -140,38 +138,25 @@ export default function Projects() {
               <span className="tape" style={{ ['--tr' as string]: `${-tilt(k, 1.5)}deg` }} />
               <PhotoSlot project={proj} label="[project photo]" />
               <span className="ptitle">{proj.title}</span>
+              <span className="pdate">{proj.date}</span>
               <span className="pshort">{proj.short}</span>
             </button>
           ))}
         </div>
       )}
 
-      {p && prev && next && (
+      {p && (
         <div ref={detailRef}>
           <div className="dnav">
             <button type="button" onClick={close}>
               ← all projects
             </button>
-            <div className="pn">
-              <button type="button" onClick={() => open(prev.id)}>
-                ← {prev.title}
-              </button>
-              <button type="button" onClick={() => open(next.id)}>
-                {next.title} →
-              </button>
-            </div>
           </div>
           <article className="page hb" key={p.id} aria-labelledby="dtitle">
             <span className="tape" style={{ left: 60, width: 110, ['--tr' as string]: '-2deg' }} />
             <span className="tape" style={{ left: 'calc(100% - 170px)', width: 110, ['--tr' as string]: '3deg' }} />
-            <figure className="polaroid">
-              <div className="frame">
-                <PhotoSlot project={p} label="[optional screenshot or photo]" />
-              </div>
-              <figcaption>{p.caption ?? '[photo caption]'}</figcaption>
-            </figure>
             <div className="dtext">
-              <p className="dtag">{p.tag}</p>
+              <p className="dtag">{p.date}</p>
               <h3 id="dtitle">{p.title}</h3>
               <Squiggle className="squig" />
               <p className="ddesc">{p.description}</p>

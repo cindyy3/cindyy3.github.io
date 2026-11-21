@@ -10,7 +10,7 @@ function Group({ title, items }: { title: string; items: Skill[] }) {
           <li key={s.name} className="skill">
             {s.icons.map((src, k) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={src} alt={k === 0 ? s.name : ''} title={s.name} width={60} height={60} />
+              <img key={src} src={src} alt={k === 0 ? s.name : ''} title={s.name} width={72} height={72} />
             ))}
           </li>
         ))}

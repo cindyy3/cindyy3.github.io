@@ -89,7 +89,7 @@ export const experience: Experience[] = [
 export type Project = {
   id: string; // used in the link, e.g. cindyy3.github.io/#huddle
   title: string;
-  tag: string; // small handwritten label, e.g. "hackathon project"
+  date: string; // e.g. "Oct 2026" or "Jun–Aug 2025"
   short: string; // one line on the card
   description: string; // the paragraph when the card is opened
   tech: string[];
@@ -104,27 +104,31 @@ export const projects: Project[] = [
   {
     id: 'huddle',
     title: 'Huddle',
-    tag: 'hackathon project',
+    date: 'Oct 2026',
     short: 'An iMessage agent that picks where your friends should meet.',
     description:
       'Huddle is an iMessage agent built on Photon. Text it with your group and it works out where everyone should meet, then sends each person directions. [Add the part you built and how it went.]',
-    tech: ['Photon', '[Tech]', '[Tech]'],
-    links: [{ label: 'GitHub', href: '#' }, { label: 'Devpost', href: '#' }],
+    tech: ['Photon', 'Typescript', 'Gemini API', 'Google Places and Routes API', 'Nessie', 'SQLite'],
+    image: '/projects/huddle.png',
+    imageAlt: 'Huddle texting a group plan, with each friend getting their own directions',
+    links: [{ label: 'GitHub', href: 'https://github.com/arnovcs/Big-Red-Photon' }, { label: 'Devpost', href: 'https://devpost.com/software/huddle-0w5fjs' }],
   },
   {
     id: 'codebridge',
     title: 'CodeBridge',
-    tag: 'project',
-    short: 'A digital literacy platform for students without CS access.',
+    date: 'Oct 2023 - Dec 2025',
+    short: 'A digital literacy education platform for students of all ages.',
     description:
-      'CodeBridge helps students, especially girls, who don’t have access to computer science classes. It has beginner lessons, an in-browser IDE that runs seven languages and an AI chatbot. It was recognized by Congresswoman Kim Schrier.',
-    tech: ['[Tech]', '[Tech]', '[Tech]'],
-    links: [{ label: 'GitHub', href: '#' }, { label: 'Live site', href: '#' }],
+      'CodeBridge helps students, especially girls, who don’t have access to computer science classes. It has beginner-friendly lessons, an in-browser IDE that runs seven languages and an AI chatbot. It was recognized by Congresswoman Kim Schrier as part of the Congressional App Challenge.',
+    tech: ['HTML/CSS', 'JavaScript', 'PHP', 'MySQL', 'Python', 'Flask', 'PyTorch', 'NLTK', 'jQuery', 'Judge0 API'],
+    image: '/projects/codebridge.png',
+    imageAlt: 'CodeBridge dashboard with lessons, featured resources and study stats',
+    links: [{ label: 'GitHub', href: 'https://github.com/cindyy3/CodeBridge' }, { label: 'Video Demo', href: 'https://youtu.be/wZFd2o8Yc3s' }],
   },
   {
     id: 'reconomy',
     title: 'Reconomy',
-    tag: 'project',
+    date: '[date]',
     short: '[One-line description]',
     description: '[Two to four sentences: what Reconomy is, the problem it solves and the part you built.]',
     tech: ['[Tech]', '[Tech]', '[Tech]'],
@@ -133,30 +137,30 @@ export const projects: Project[] = [
   {
     id: 'financeflow',
     title: 'FinanceFlow',
-    tag: 'team project',
+    date: 'Dec 2024 - Apr 2025',
     short: 'A full-stack money tool for students, with an AI chatbot.',
     description:
-      'FinanceFlow is a personal finance tool for students that I built with a team of three. It tracks spending with charts and has an AI chatbot for money questions. It placed 7th at FBLA States.',
+      'FinanceFlow is a personal finance tool for students. It tracks spending with charts and has an AI chatbot for money questions. It placed 7th at FBLA States.',
     tech: ['HTML/CSS', 'JavaScript', 'Firebase', 'Chart.js', 'Groq (Llama 3)'],
-    links: [{ label: 'GitHub', href: '#' }],
+    links: [{ label: 'GitHub', href: '#' }, { label: 'Live Site', href: 'https://financeflow-rho.vercel.app/landingpage.html' }],
   },
   {
     id: 'engineerher',
     title: 'EngineerHer Journey',
-    tag: 'solo project',
+    date: '[date]',
     short: 'A site celebrating women in STEM, with a career quiz.',
     description:
       'EngineerHer Journey is a site about women in STEM that I built on my own. It has a STEM history timeline, 12 trailblazer bios, a career quiz and 50+ resources, and has had 415+ visitors from 24 countries.',
     tech: ['[Tech]', '[Tech]', '[Tech]'],
     links: [
       { label: 'Live site', href: 'https://engineerherjourney.vercel.app/' },
-      { label: 'GitHub', href: '#' },
+      { label: 'GitHub', href: 'https://github.com/cindyy3/EngineerHerJourney' },
     ],
   },
   {
     id: 'spiffygiraffe',
     title: 'SpiffyGiraffe',
-    tag: 'just for fun',
+    date: '[date]',
     short: 'A Discord bot. [What it does in a few words]',
     description: 'SpiffyGiraffe is a Discord bot. [Two to three sentences on what it does and why you made it.]',
     tech: ['[Tech]', '[Tech]'],
@@ -164,8 +168,8 @@ export const projects: Project[] = [
   },
   {
     id: 'adaptive-grip',
-    title: 'Adaptive Grip',
-    tag: 'in progress',
+    title: 'Adaptive Grip Platform',
+    date: 'Oct 2026 - Present',
     short: 'Turns a hand scan into a custom 3D-printed grip.',
     description:
       'Adaptive Grip turns a capture of someone’s hand into a custom grip they can 3D print. An iOS app captures the hand, and a web tool builds the printable grip. [Add where it is now.]',
