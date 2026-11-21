@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { skills } from '@/data/content';
+import { handwriting, skills } from '@/data/content';
+import Handwritten from './Handwritten';
 
 const COLORS = [
   ['#F7DCE6', '#7A1740'],
@@ -64,8 +65,9 @@ export default function Skills() {
   return (
     <section className="wrap block" id="skills">
       <div className="head">
-        <h2>my sticker collection</h2>
-        <p>Skills</p>
+        <h2>
+          <Handwritten src={handwriting.skills} text="skills" />
+        </h2>
       </div>
       {draggable && <p className="hint">psst, you can drag these around</p>}
       <div className="shelf">

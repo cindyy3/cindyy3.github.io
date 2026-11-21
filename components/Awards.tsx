@@ -1,4 +1,5 @@
-import { awards } from '@/data/content';
+import { awards, handwriting } from '@/data/content';
+import Handwritten from './Handwritten';
 import { Ribbon } from './Doodles';
 
 const tilts = [-3, 2, -1, 3];
@@ -7,8 +8,9 @@ export default function Awards() {
   return (
     <section className="wrap block" id="awards">
       <div className="head">
-        <h2>shiny things</h2>
-        <p>Awards</p>
+        <h2>
+          <Handwritten src={handwriting.awards} text="awards" />
+        </h2>
       </div>
       <ul className="awards">
         {awards.map((a, i) => (

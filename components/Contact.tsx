@@ -24,7 +24,7 @@ export default function Contact() {
     <section className="wrap contact" id="hi">
       <div className="row">
         <h2>
-          <Handwritten src={handwriting.sayHi} text="say hi!" />
+          <Handwritten src={handwriting.contact} text="thanks for stopping by! keep in touch" />
         </h2>
         <PaperPlane className="plane" />
       </div>

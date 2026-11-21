@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { experience } from '@/data/content';
+import { experience, handwriting } from '@/data/content';
+import Handwritten from './Handwritten';
 
 const tilt = (i: number, s = 1) => [-1.5, 1.2, -0.8, 1, -1.2, 0.9, -0.6][i % 7] * s;
 const VISIBLE = 3; // how many cards show at once
@@ -52,7 +53,9 @@ export default function Experience() {
   return (
     <section className="wrap block" id="experience">
       <div className="head">
-        <h2>where i&apos;ve been</h2>
+        <h2>
+          <Handwritten src={handwriting.experience} text="experiences" />
+        </h2>
         <p>Internships and extracurriculars</p>
       </div>
       <div

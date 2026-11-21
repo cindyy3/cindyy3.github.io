@@ -33,7 +33,10 @@ a:hover { color: var(--ink); }
 .tape { position: absolute; top: -13px; left: calc(50% - 45px); width: 90px; height: 26px; background: var(--tape); transform: rotate(var(--tr, -3deg)); pointer-events: none; z-index: 1; }
 
 /* your handwriting images: sized to match the text they replace */
-.hw { display: inline-block; height: 1.3em; width: auto; vertical-align: middle; }
+.hw { display: inline-block; height: 1.3em; width: auto; max-width: 100%; vertical-align: middle; }
+.head h2 .hw { height: 0.95em; }
+.contact h2 .hw { height: auto; width: min(100%, 760px); }
+.nudge .hw { height: 1.5em; max-width: none; }
 
 /* header */
 header.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 20px; padding-top: 24px; padding-bottom: 10px; }

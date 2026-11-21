@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { projects, type Project } from '@/data/content';
+import { handwriting, projects, type Project } from '@/data/content';
+import Handwritten from './Handwritten';
 import { Squiggle } from './Doodles';
 import PhotoSlot from './PhotoSlot';
 
@@ -71,7 +72,9 @@ export default function Projects() {
   return (
     <section className="wrap block" id="projects" ref={sectionRef}>
       <div className="head">
-        <h2>things i&apos;ve made</h2>
+        <h2>
+          <Handwritten src={handwriting.projects} text="projects" />
+        </h2>
         <p>Click a card to open it here</p>
       </div>
 

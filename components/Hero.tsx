@@ -35,7 +35,7 @@ export default function Hero() {
         <Star />
       </span>
       <p className="hi">
-        <Handwritten src={handwriting.hi} text="hi, i'm" />
+        <Handwritten src={handwriting.hi} text="what's up! i'm" />
       </p>
       <h1>{site.name}</h1>
       <span ref={squig} className="squig">
@@ -46,7 +46,9 @@ export default function Hero() {
       </p>
       <p className="intro">{site.intro}</p>
       <div className="nudge" aria-hidden="true">
-        <span>my stuff is down here</span>
+        <span>
+          <Handwritten src={handwriting.nudge} text="see my stuff down here" />
+        </span>
         <span ref={arrow} className="arrow">
           <CurvyArrow />
         </span>

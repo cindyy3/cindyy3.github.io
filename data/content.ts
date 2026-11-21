@@ -19,8 +19,13 @@ export const site = {
 // Leave a spot as '' to keep the handwriting font there.
 export const handwriting = {
   logo: '', // "cindy y." in the top corner
-  hi: '', // "hi, i'm" above your name
-  sayHi: '', // "say hi!" at the bottom
+  hi: '/handwriting/hi.png', // "what's up! i'm" above your name
+  nudge: '/handwriting/nudge.png', // "see my stuff down here" next to the arrow
+  experience: '/handwriting/experience.png', // section titles
+  projects: '/handwriting/projects.png',
+  awards: '/handwriting/awards.png',
+  skills: '/handwriting/skills.png',
+  contact: '/handwriting/contact.png', // "thanks for stopping by! keep in touch"
 };
 
 export type Experience = {
