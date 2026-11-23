@@ -177,7 +177,11 @@ export default function Projects() {
               </div>
               <div className="dlinks">
                 {p.links.map((l) => (
-                  <a key={l.label} href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+                  <a
+                    key={l.label}
+                    href={l.href}
+                    {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
                     {l.label}
                   </a>
                 ))}

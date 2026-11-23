@@ -35,8 +35,14 @@ export default function Experience() {
       const items = Array.from(listRef.current?.children ?? []) as HTMLElement[];
       const line = box.scrollTop + box.clientHeight * 0.55;
       const end = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
-      setFilled(end ? items.length : items.filter((li) => li.offsetTop + 30 <= line).length);
+      const n = end ? items.length : items.filter((li) => li.offsetTop + 30 <= line).length;
+      setFilled(n);
       setAtEnd(end);
+      // Solid pink line runs from the top down to the last filled dot.
+      const last = items[n - 1];
+      const list = listRef.current;
+      const fillH = end && list ? list.offsetHeight - 24 : last ? last.offsetTop + 13 : 0;
+      list?.style.setProperty('--fill-h', `${fillH}px`);
     };
     update();
     box.addEventListener('scroll', update, { passive: true });

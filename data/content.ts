@@ -64,14 +64,14 @@ export const experience: Experience[] = [
     line: 'Taught elementary-aged kids Scratch and Python in weekly after-school classes.',
   },
   {
-    org: 'AlGIRLithm',
+    org: 'AlGIRLithm Programming Competition',
     url: 'https://algirlithm.org/',
     role: 'Programming Competition Organizer',
     dates: 'Jun 2024 – May 2026',
     line: 'Organized a free, annual programming contest for girls and nonbinary students.',
   },
   {
-    org: 'UW Ubiquitous Computing Lab',
+    org: 'Ubiquitous Computing Lab @ the University of Washington',
     url: 'https://ubicomplab.cs.washington.edu/',
     role: 'Research Intern',
     dates: 'Jun 2025 – Nov 2025',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
   {
     id: 'reconomy',
     title: 'Reconomy',
-    date: '[date]',
+    date: 'Jan 2026 - Jun 2026',
     short: '[One-line description]',
     description: '[Two to four sentences: what Reconomy is, the problem it solves and the part you built.]',
     tech: ['[Tech]', '[Tech]', '[Tech]'],

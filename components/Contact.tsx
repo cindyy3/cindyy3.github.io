@@ -16,7 +16,12 @@ export default function Contact() {
           {site.email}
         </a>
         {site.links.map((l) => (
-          <a key={l.label} href={l.href} className="plink" rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+          <a
+            key={l.label}
+            href={l.href}
+            className="plink"
+            {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
             {l.label}
           </a>
         ))}

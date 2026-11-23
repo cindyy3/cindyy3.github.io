@@ -81,6 +81,7 @@ section.block { padding-top: 120px; }
 .more.gone { opacity: 0; }
 .xps { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 20px; }
 .xps::before { content: ''; position: absolute; left: 21px; top: 12px; bottom: 12px; border-left: 2.4px dashed var(--ink); }
+.xps::after { content: ''; position: absolute; left: 20.2px; top: 12px; width: 2.6px; height: var(--fill-h, 0px); background: var(--ink); border-radius: 2px; transition: height 0.4s ease; }
 .xp { position: relative; margin-left: 70px; }
 .xp .dot { position: absolute; left: -58px; top: 14px; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff; transition: background 0.3s, transform 0.3s; z-index: 1; }
 .xp.on .dot { background: var(--ink); transform: scale(1.12); }
@@ -188,6 +189,7 @@ section.block { padding-top: 120px; }
   section.block { padding-top: 80px; }
   .head h2 { font-size: 42px; }
   .xps::before { left: 12px; }
+  .xps::after { left: 11.2px; }
   .xp { margin-left: 40px; }
   .xp .dot { left: -37px; top: 12px; width: 18px; height: 18px; }
   .more { margin-left: 40px; }
