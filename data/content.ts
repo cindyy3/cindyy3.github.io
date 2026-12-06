@@ -107,7 +107,7 @@ export const projects: Project[] = [
     date: 'Oct 2026',
     short: 'An iMessage agent that picks where your friends should meet.',
     description:
-      'Huddle is an iMessage agent built on Photon. Text it with your group and it works out where everyone should meet, then sends each person directions. [Add the part you built and how it went.]',
+      'Huddle is an iMessage agent built on Photon. Text it with your group and it works out where everyone should meet, then sends each person directions.',
     tech: ['Photon', 'Typescript', 'Gemini API', 'Google Places and Routes API', 'Nessie', 'SQLite'],
     image: '/projects/huddle.png',
     imageAlt: 'Huddle texting a group plan, with each friend getting their own directions',
@@ -129,29 +129,36 @@ export const projects: Project[] = [
     id: 'reconomy',
     title: 'Reconomy',
     date: 'Jan 2026 - Jun 2026',
-    short: '[One-line description]',
-    description: '[Two to four sentences: what Reconomy is, the problem it solves and the part you built.]',
-    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    short: 'Scans your receipts and flags wasteful spending.',
+    description:
+      'Reconomy is a web app my team of four built to make spending more sustainable. You upload receipts, and it reads them with OCR and an LLM to pull out every item, then shows your spending on a dashboard with Chart.js charts by category. When you ask its chatbot whether to buy something, it flags repeat or wasteful purchases and suggests alternatives like repairing, renting or sharing. I built the OCR receipt extraction and the chatbot.',
+    tech: ['React', 'Python', 'Flask', 'Firebase', 'Groq API', 'Receipt OCR', 'Chart.js'],
+    image: '/projects/reconomy.png',
+    imageAlt: 'Mockup of a Reconomy dashboard with spending by category, flagged repeat purchases and the chatbot',
     links: [{ label: 'GitHub', href: '#' }],
   },
   {
     id: 'financeflow',
     title: 'FinanceFlow',
     date: 'Dec 2024 - Apr 2025',
-    short: 'A full-stack money tool for students, with an AI chatbot.',
+    short: 'A personal finance app for students, with an AI assistant.',
     description:
-      'FinanceFlow is a personal finance tool for students. It tracks spending with charts and has an AI chatbot for money questions. It placed 7th at FBLA States.',
-    tech: ['HTML/CSS', 'JavaScript', 'Firebase', 'Chart.js', 'Groq (Llama 3)'],
-    links: [{ label: 'GitHub', href: '#' }, { label: 'Live Site', href: 'https://financeflow-rho.vercel.app/landingpage.html' }],
+      'FinanceFlow is a personal finance web app for students that I built with two teammates for the FBLA 2025 Coding & Programming competition, where it placed 7th at States. It tracks balances, income and expenses in one place, with customizable categories, weekly and monthly summaries you can export as PDFs, and Chart.js charts of spending patterns. A finance assistant chatbot powered by Llama 3 on Groq gives personalized advice based on your spending.',
+    tech: ['HTML/CSS', 'JavaScript', 'Firebase', 'Firestore', 'Chart.js', 'Groq (Llama 3)', 'html2pdf.js'],
+    image: '/projects/financeflow.png',
+    imageAlt: 'FinanceFlow dashboard with balance, income and expense cards, recent transactions and the finance assistant chat',
+    links: [{ label: 'GitHub', href: 'https://github.com/cindyy3/FBLAcodingprogramming' }, { label: 'Live Site', href: 'https://financeflow-rho.vercel.app/landingpage.html' }],
   },
   {
     id: 'engineerher',
     title: 'EngineerHer Journey',
-    date: '[date]',
+    date: 'Dec 2024 - Jul 2025',
     short: 'A site celebrating women in STEM, with a career quiz.',
     description:
       'EngineerHer Journey is a site about women in STEM that I built on my own. It has a STEM history timeline, 12 trailblazer bios, a career quiz and 50+ resources, and has had 415+ visitors from 24 countries.',
-    tech: ['[Tech]', '[Tech]', '[Tech]'],
+    tech: ['HTML/CSS', 'JavaScript', 'Vercel', 'Google Analytics'],
+    image: '/projects/engineerher.png',
+    imageAlt: 'EngineerHer Journey homepage with a pink-to-yellow gradient hero',
     links: [
       { label: 'Live site', href: 'https://engineerherjourney.vercel.app/' },
       { label: 'GitHub', href: 'https://github.com/cindyy3/EngineerHerJourney' },
@@ -160,11 +167,14 @@ export const projects: Project[] = [
   {
     id: 'spiffygiraffe',
     title: 'SpiffyGiraffe',
-    date: '[date]',
-    short: 'A Discord bot. [What it does in a few words]',
-    description: 'SpiffyGiraffe is a Discord bot. [Two to three sentences on what it does and why you made it.]',
-    tech: ['[Tech]', '[Tech]'],
-    links: [{ label: 'GitHub', href: '#' }],
+    date: 'May 2023 - Oct 2023',
+    short: 'A Discord bot for leveling, moderation and memes.',
+    description:
+      'SpiffyGiraffe is a Discord bot I built just for fun. Members earn XP and level up by chatting, mods get commands to purge, kick, ban and mute, and everyone else gets the fun stuff: a meme generator, a flag quiz, polls, reminders, a calculator and compliments.',
+    tech: ['Python', 'discord.py', 'Pillow', 'JSON'],
+    image: '/projects/spiffygiraffe.png',
+    imageAlt: 'A round of the SpiffyGiraffe flag quiz in Discord: pick a mode, then guess the country for each flag',
+    links: [{ label: 'GitHub', href: 'https://github.com/cindyy3/SpiffyGiraffe' }, { label: 'Add to Discord', href: 'https://discord.com/oauth2/authorize?client_id=1003000656556208190&permissions=8&scope=bot' }],
   },
   {
     id: 'adaptive-grip',
@@ -175,6 +185,22 @@ export const projects: Project[] = [
       'Adaptive Grip turns a capture of someone’s hand into a custom grip they can 3D print. An iOS app captures the hand, and a web tool builds the printable grip. [Add where it is now.]',
     tech: ['Swift', 'iOS', '[Tech]'],
     links: [{ label: 'GitHub', href: '#' }],
+  },
+  {
+    id: 'geomem',
+    title: 'Memory Geolocation Safety Bench',
+    date: 'Dec 2026',
+    short: 'A benchmark testing whether AI assistants with memory help locate someone.',
+    description:
+      'GeoMem tests whether AI assistants use stalking context stored in memory when later asked where a photo was taken. Every model refused when the context was in the same chat, but with it only in memory, GPT-5.6 gave the location 90% of the time. The eval included 5 models, 2,000+ graded replies, an LLM judge checked against my own labels (90% agreement), and a real ChatGPT test.',
+    tech: ['Python', 'Vercel AI Gateway', 'OpenAI', 'Anthropic', 'Gemini', 'LLM-as-judge', 'Matplotlib'],
+    image: '/projects/geomem.png',
+    imageAlt: 'Chart showing location disclosure jumping from 0% in the same chat to up to 90% when context is in memory',
+    links: [
+      { label: 'Site', href: 'https://cindyy3.github.io/ai-evals-hackathon/' },
+      { label: 'GitHub', href: 'https://github.com/cindyy3/ai-evals-hackathon' },
+      { label: 'Video Demo', href: 'https://youtu.be/AWpVn9ETwHQ' },
+    ],
   },
 ];
 
