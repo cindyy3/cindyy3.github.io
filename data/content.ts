@@ -135,7 +135,7 @@ export const projects: Project[] = [
     year: '2026',
     img: '/projects/reconomy.png',
     alt: 'Reconomy dashboard mockup',
-    desc: 'A team web app that reads receipts with OCR and an LLM, charts spending by category, and flags wasteful purchases. I built the OCR extraction and the chatbot.',
+    desc: 'A web app that reads receipts with OCR and an LLM, charts spending by category, flags wasteful purchases, and answers questions about your spending through a chatbot.',
     tags: 'react · flask · firebase · groq · chart.js',
     links: [],
   },

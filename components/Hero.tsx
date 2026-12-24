@@ -8,6 +8,8 @@ const NAME = 'Cindy Yang.';
 const PERIOD_COLORS = ['#E0457B', '#F2B92F', '#8B7CF0'];
 const BURST_COLORS = ['#E0457B', '#F7C948', '#8B7CF0', '#F08AAE'];
 
+const HIT_PAD = 18; // extra hover room above the dot
+
 type Dot = { l: number; t: number; w: number; h: number };
 
 // Finds where the dot of the "i" sits in the loaded font, so the real dot can
@@ -106,11 +108,15 @@ export default function Hero() {
               >
                 {shown}
                 {isI && idot && (
+                  // The outer span is a fixed hover target that never moves,
+                  // so the dot can lift on hover without flickering.
                   <span
-                    className={'idot' + (ik === null ? '' : ik ? ' ibA' : ' ibB')}
-                    style={{ left: idot.l, top: idot.t, width: idot.w, height: idot.h }}
+                    className="idot"
+                    style={{ left: idot.l, top: idot.t - HIT_PAD, width: idot.w, height: idot.h + HIT_PAD }}
                     onClick={() => setIk((k) => !k)}
-                  />
+                  >
+                    <span className={'idc' + (ik === null ? '' : ik ? ' ibA' : ' ibB')} style={{ height: idot.h }} />
+                  </span>
                 )}
                 {last &&
                   bn > 0 &&

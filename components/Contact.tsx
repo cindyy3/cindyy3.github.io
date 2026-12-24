@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/content';
 
-// "say hello!" footer. A little bird walks along the wire toward your mouse,
+// "keep in touch!" footer. A little bird walks along the wire toward your mouse,
 // and bobs its head with music notes while it waits.
 export default function Contact() {
   const footRef = useRef<HTMLElement>(null);
@@ -82,7 +82,7 @@ export default function Contact() {
       <div className="fcontent">
         <div className="frow">
           <h2>
-            say hello<span>!</span>
+            keep in touch<span>!</span>
           </h2>
           <div className="fl">
             <a className="ul" href={`mailto:${site.email}`}>{site.email}</a>

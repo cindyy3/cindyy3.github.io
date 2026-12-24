@@ -9,6 +9,14 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const orbA = useRef<HTMLDivElement>(null);
   const orbB = useRef<HTMLDivElement>(null);
 
+  // Always open at the very top on load/refresh, even if the browser
+  // remembered a scroll spot or the URL ends in #experience etc.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       const t = e.target as Element | null;
