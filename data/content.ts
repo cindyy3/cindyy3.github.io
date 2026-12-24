@@ -122,7 +122,7 @@ export const projects: Project[] = [
     year: '2025',
     img: '/projects/engineerher.png',
     alt: 'EngineerHer Journey timeline, quiz and homepage',
-    desc: 'A site about women in STEM with a history timeline, 12 trailblazer bios, a career quiz and 50+ resources. 415+ visitors from 24 countries.',
+    desc: 'A site about women in STEM with a history timeline, 12 trailblazer bios, a career quiz and 50+ resources. 615+ visitors from 24 countries.',
     tags: 'javascript · vercel · google analytics',
     links: [
       { kind: 'site', label: 'Live site', href: 'https://engineerherjourney.vercel.app/' },
