@@ -1,3 +1,4 @@
+import Shell from '@/components/Shell';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Experience from '@/components/Experience';
@@ -7,15 +8,15 @@ import Contact from '@/components/Contact';
 
 export default function Home() {
   return (
-    <>
+    <Shell>
       <Header />
       <main>
         <Hero />
         <Experience />
         <Projects />
         <Skills />
-        <Contact />
       </main>
-    </>
+      <Contact />
+    </Shell>
   );
 }

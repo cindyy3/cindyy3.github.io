@@ -1,16 +1,13 @@
-import { Star } from './Doodles';
+import { site } from '@/data/content';
 
 export default function Header() {
   return (
-    <header className="wrap top">
-      <a className="logo" href="#top" aria-label="Cindy Yang, back to top">
-        <Star />
-      </a>
-      <nav aria-label="Sections">
-        <a href="#experience">experience</a>
-        <a href="#projects">projects</a>
-        <a href="#skills">skills</a>
-        <a href="#hi">contact</a>
+    <header className="header">
+      <span>{site.tagline}</span>
+      <nav>
+        <a className="ul" href="#experience">experience</a>
+        <a className="ul" href="#work">projects</a>
+        <a className="ul" href={`mailto:${site.email}`}>contact</a>
       </nav>
     </header>
   );
