@@ -21,13 +21,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        {/* Google Tag Manager (GA4 is set up inside the GTM container) */}
-        <Script id="gtm" strategy="afterInteractive">
+        {/* Google Analytics (GA4) */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-2LS6HVHB61" strategy="afterInteractive" />
+        <Script id="ga" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+gtag('config', 'G-2LS6HVHB61');`}
         </Script>
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-T4X7B9T2" strategy="afterInteractive" />
       </body>
     </html>
   );
